@@ -8,4 +8,13 @@
   h1 {
     @apply mb-2 text-3xl font-bold;
   }
+  button {
+    @apply cursor-pointer;
+  }
+}
+
+@layer components {
+  .form-control {
+    @apply rounded-md border border-gray-600 bg-transparent px-4 py-3 text-white transition-colors outline-none placeholder:text-sm placeholder:italic invalid:border-pink-500 invalid:text-pink-500 focus:border-sky-500 focus:invalid:border-pink-500 disabled:bg-gray-300/10 disabled:text-gray-500;
+  }
 }
