@@ -1,1 +1,7 @@
-@import 'tailwindcss';
+@import "tailwindcss";
+
+@layer base {
+  body {
+    @apply bg-slate-800 px-4 py-2 text-white;
+  }
+}
