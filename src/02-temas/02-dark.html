@@ -84,8 +84,8 @@
 
     <h1 class="my-5 text-xl font-bold">
       Actualmente:
-      <span>Tema Light</span>
-      <span>Tema Dark</span>
+      <span class="block dark:hidden">Tema Light</span>
+      <span class="hidden dark:block">Tema Dark</span>
     </h1>
 
     <button
@@ -102,6 +102,22 @@
     <script>
       // Todo: Agregar botón para cambiar tema aquí:
       // Docs: https://tailwindcss.com/docs/dark-mode#toggling-dark-mode-manually
+
+      document.documentElement.classList.toggle(
+        "dark",
+        localStorage.theme === "dark" ||
+          (!("theme" in localStorage) &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches),
+      );
+
+      document.querySelector("#theme-toggle").addEventListener("click", () => {
+        // console.log("Click en toggle");
+        document.documentElement.classList.toggle("dark");
+
+        localStorage.theme = document.documentElement.classList.contains("dark")
+          ? "dark"
+          : "light";
+      });
     </script>
   </body>
 </html>
